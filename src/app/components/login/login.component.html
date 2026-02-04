@@ -1,0 +1,74 @@
+<div class="container login-container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-sm-4">
+
+      <h2 class="mb-3">🍮 Iniciar sesion 🍮</h2>
+
+      <form [formGroup]="loginForm" (ngSubmit)="Login()">
+
+        <!-- EMAIL -->
+      <div class="mb-3">
+        <label for="txtEmail" class="form-label">Email</label>
+        <input
+          id="txtEmail"
+          type="email"
+          class="form-control"
+          formControlName="email"
+          placeholder="Email"
+        />
+
+        <div
+          class="text-danger"
+          *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid"
+        >
+          <small *ngIf="loginForm.get('email')?.errors?.['required']">
+            El email es obligatorio
+          </small>
+
+          <small *ngIf="loginForm.get('email')?.errors?.['email']">
+            Ingresa un email valido
+          </small>
+        </div>
+      </div>
+
+        <!-- PASSWORD -->
+        <div class="mb-3">
+          <label for="txtPass" class="form-label">Password</label>
+          <input
+            id="txtPass"
+            type="password"
+            class="form-control"
+            formControlName="password"
+            placeholder="Contraseña"
+          />
+
+          <div class="text-danger"
+            *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+            <small *ngIf="loginForm.get('password')?.errors?.['required']">
+              La contraseña es obligatoria
+            </small>
+            <small *ngIf="loginForm.get('password')?.errors?.['minlength']">
+              La contraseña debe tener al menos 5 caracteres
+            </small>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary w-100"
+          [disabled]="loginForm.invalid">
+          Entrar
+        </button>
+
+      </form>
+
+      <p class="mt-3 text-danger" *ngIf="error">
+        {{ error }}
+      </p>
+
+      <h5 class="mt-4">¿No tienes cuenta? ❓</h5>
+      <app-cliente-form (submitForm)="CreateUserFromLogin($event)"></app-cliente-form>
+
+    </div>
+  </div>
+</div>

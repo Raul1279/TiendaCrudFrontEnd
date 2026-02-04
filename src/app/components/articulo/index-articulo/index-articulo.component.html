@@ -1,0 +1,454 @@
+<app-loading *ngIf="loading"></app-loading>
+
+<div class="container mt-4">
+  <h1 class="mb-2">Articulos 🧺</h1>
+
+  <button class="btn btn-primary mb-3" (click)="AbrirAgregarModal()">
+    Agregar Articulo 🧺
+  </button>
+
+  <!-- Modal Agregar -->
+  <div
+    class="modal fade show"
+    [ngClass]="{ 'd-block': showAgregarModal }"
+    tabindex="-1"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><strong>Agregar Articulo 🧺</strong></h5>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="CerrarModal()"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="articuloForm" (ngSubmit)="AddArticulo()">
+            
+            <!-- CODIGO -->
+            <label for="txtCodigo" class="form-label bold">Codigo</label>
+            <input
+              id="txtCodigo"
+              formControlName="codigo"
+              placeholder="Codigo"
+              class="form-control mb-2"
+            />
+
+            <div
+              class="text-danger"
+              *ngIf="
+                articuloForm.get('codigo')?.touched &&
+                articuloForm.get('codigo')?.invalid
+              "
+            >
+              <small *ngIf="articuloForm.get('codigo')?.errors?.['required']"
+                >Codigo es obligatorio.</small
+              >
+              <small *ngIf="articuloForm.get('codigo')?.errors?.['minlength']">
+                Codigo debe tener al menos 5 caracteres.
+              </small>
+            </div>
+
+            <!-- DESCRIPCION -->
+
+            <label for="descripcion" class="form-label">Descripcion</label>
+            <input
+              id="descripcion"
+              formControlName="descripcion"
+              placeholder="Descripcion"
+              class="form-control mb-2"
+            />
+            <div
+              class="text-danger"
+              *ngIf="
+                articuloForm.get('descripcion')?.touched &&
+                articuloForm.get('descripcion')?.invalid
+              "
+            >
+              <small *ngIf="articuloForm.get('descripcion')?.errors?.['required']"
+                >La descripcion es obligatoria.</small>
+            </div>
+            
+            <!-- Precio -->
+
+             <label for="precio" class="form-label">Precio</label>
+            <input
+              id="precio"
+              formControlName="precio"
+              placeholder="precio"
+              class="form-control mb-2"
+              type="number"
+            />
+            <div
+              class="text-danger"
+              *ngIf="
+                articuloForm.get('precio')?.touched &&
+                articuloForm.get('precio')?.invalid
+              "
+            >
+              <small *ngIf="articuloForm.get('precio')?.errors?.['required']"
+                >Precio es obligatorio.</small>
+            </div>
+
+            <!-- STOCK -->
+             <label for="stock" class="form-label">Stock</label>
+            <input
+              id="stock"
+              formControlName="stock"
+              placeholder="Stock"
+              class="form-control mb-2"
+              type="number"
+            />
+            <div
+              class="text-danger"
+              *ngIf="
+                articuloForm.get('stock')?.touched &&
+                articuloForm.get('stock')?.invalid
+              "
+            >
+              <small *ngIf="articuloForm.get('stock')?.errors?.['required']"
+                >Stock es obligatorio.</small>
+            </div>
+
+
+            <!-- Tienda -->
+            <label for="tiendaId" class="form-label">Seleccione una Tienda</label>
+
+            <select
+            id="tiendaId"
+            class="form-select mb-2"
+            formControlName="tiendaId"
+            >
+            <option value="">-- Seleccione una tienda --</option>
+
+            <option *ngFor="let t of tiendas" [value]="t.tiendaId">
+                {{ t.sucursal }}
+            </option>
+            </select>
+
+            <div
+            class="text-danger"
+            *ngIf="
+                articuloForm.get('tiendaId')?.touched &&
+                articuloForm.get('tiendaId')?.invalid
+            "
+            >
+            <small *ngIf="articuloForm.get('tiendaId')?.errors?.['required']">
+                La Tienda es obligatoria.
+            </small>
+            </div>
+
+
+
+        <!-- Imagen URL -->
+        <label for="imagenUrl" class="form-label">Ingrese la Url de la imagen</label>
+        <input
+        id="imagenUrl"
+        formControlName="imagenUrl"
+        placeholder="https://..."
+        class="form-control mb-2"
+        />
+
+        <div
+        class="text-danger"
+        *ngIf="
+            articuloForm.get('imagenUrl')?.touched &&
+            articuloForm.get('imagenUrl')?.invalid
+        "
+        >
+        <small *ngIf="articuloForm.get('imagenUrl')?.errors?.['required']">
+            La Imagen es obligatoria.
+        </small>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="mt-2 text-center" *ngIf="articuloForm.get('imagenUrl')?.value">
+        <img
+            [src]="articuloForm.get('imagenUrl')?.value"
+            alt="Preview"
+            class="img-thumbnail"
+            style="max-width: 120px; max-height: 120px;"
+            (error)="imagenError = true"
+            (load)="imagenError = false"
+        />
+
+            <div class="text-danger"
+                *ngIf="articuloForm.get('imagenUrl')?.touched &&
+                        articuloForm.get('imagenUrl')?.invalid">
+
+            <small *ngIf="articuloForm.get('imagenUrl')?.errors?.['required']">
+                La imagen es obligatoria.
+            </small>
+
+            <small *ngIf="articuloForm.get('imagenUrl')?.errors?.['pattern']">
+                La URL debe ser una imagen válida (.jpg, .png, .jpeg, .gif, .webp)
+            </small>
+
+            </div>
+        </div>
+
+
+
+            <button
+              class="btn btn-primary"
+              type="submit"
+              [disabled]="articuloForm.invalid"
+            >
+              Agregar
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Modal Editar -->
+  <div
+    class="modal fade show"
+    [ngClass]="{ 'd-block': showEditarModal }"
+    tabindex="-1"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><strong>Editar Articulo 🧺</strong></h5>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="CerrarModal()"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="editarForm" (ngSubmit)="UpdateArticulo()">
+            
+            <!-- CODIGO -->
+            <label for="txtCodigo2" class="form-label bold">Codigo</label>
+            <input
+              id="txtCodigo2"
+              formControlName="codigo"
+              placeholder="Codigo"
+              class="form-control mb-2"
+            />
+
+            <div
+              class="text-danger"
+              *ngIf="
+                editarForm.get('codigo')?.touched &&
+                editarForm.get('codigo')?.invalid
+              "
+            >
+              <small *ngIf="editarForm.get('codigo')?.errors?.['required']"
+                >Codigo es obligatorio.</small
+              >
+              <small *ngIf="editarForm.get('codigo')?.errors?.['minlength']">
+                Codigo debe tener al menos 5 caracteres.
+              </small>
+            </div>
+
+            <!-- DESCRIPCION -->
+
+            <label for="descripcion" class="form-label">Descripcion</label>
+            <input
+              id="descripcion"
+              formControlName="descripcion"
+              placeholder="Descripcion"
+              class="form-control mb-2"
+            />
+            <div
+              class="text-danger"
+              *ngIf="
+                editarForm.get('descripcion')?.touched &&
+                editarForm.get('descripcion')?.invalid
+              "
+            >
+              <small *ngIf="editarForm.get('descripcion')?.errors?.['required']"
+                >La descripcion es obligatoria.</small>
+            </div>
+            
+            <!-- Precio -->
+
+             <label for="precio" class="form-label">Precio</label>
+            <input
+              id="precio"
+              formControlName="precio"
+              placeholder="precio"
+              class="form-control mb-2"
+              type="number"
+            />
+            <div
+              class="text-danger"
+              *ngIf="
+                editarForm.get('precio')?.touched &&
+                editarForm.get('precio')?.invalid
+              "
+            >
+              <small *ngIf="editarForm.get('precio')?.errors?.['required']"
+                >Precio es obligatorio.</small>
+            </div>
+
+            <!-- STOCK -->
+             <label for="stock" class="form-label">Stock</label>
+            <input
+              id="stock"
+              formControlName="stock"
+              placeholder="Stock"
+              class="form-control mb-2"
+              type="number"
+            />
+            <div
+              class="text-danger"
+              *ngIf="
+                editarForm.get('stock')?.touched &&
+                editarForm.get('stock')?.invalid
+              "
+            >
+              <small *ngIf="editarForm.get('stock')?.errors?.['required']"
+                >Stock es obligatorio.</small>
+            </div>
+
+
+            <!-- Tienda -->
+            <label for="tiendaId" class="form-label">Seleccione una Tienda</label>
+
+            <select
+            id="tiendaId"
+            class="form-select mb-2"
+            formControlName="tiendaId"
+            >
+            <option value="">-- Seleccione una tienda --</option>
+
+            <option *ngFor="let t of tiendas" [value]="t.tiendaId">
+                {{ t.sucursal }}
+            </option>
+            </select>
+
+            <div
+            class="text-danger"
+            *ngIf="
+                editarForm.get('tiendaId')?.touched &&
+                editarForm.get('tiendaId')?.invalid
+            "
+            >
+            <small *ngIf="editarForm.get('tiendaId')?.errors?.['required']">
+                La Tienda es obligatoria.
+            </small>
+            </div>
+
+
+        <!-- Imagen URL -->
+        <label for="imagenUrl" class="form-label">Ingrese la Url de la imagen</label>
+        <input
+        id="imagenUrl"
+        formControlName="imagenUrl"
+        placeholder="https://..."
+        class="form-control mb-2"
+        />
+
+        <div
+        class="text-danger"
+        *ngIf="
+            editarForm.get('imagenUrl')?.touched &&
+            editarForm.get('imagenUrl')?.invalid
+        "
+        >
+        <small *ngIf="editarForm.get('imagenUrl')?.errors?.['required']">
+            La Imagen es obligatoria.
+        </small>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="mt-2 text-center" *ngIf="editarForm.get('imagenUrl')?.value">
+        <img
+            [src]="editarForm.get('imagenUrl')?.value"
+            alt="Preview"
+            class="img-thumbnail"
+            style="max-width: 120px; max-height: 120px;"
+            (error)="imagenError = true"
+            (load)="imagenError = false"
+        />
+
+            <div class="text-danger"
+                *ngIf="editarForm.get('imagenUrl')?.touched &&
+                        editarForm.get('imagenUrl')?.invalid">
+
+            <small *ngIf="editarForm.get('imagenUrl')?.errors?.['required']">
+                La imagen es obligatoria.
+            </small>
+
+            <small *ngIf="editarForm.get('imagenUrl')?.errors?.['pattern']">
+                La URL debe ser una imagen válida (.jpg, .png, .jpeg, .gif, .webp)
+            </small>
+
+            </div>
+        </div>
+
+
+
+            <button
+              class="btn btn-success"
+              type="submit"
+              [disabled]="editarForm.invalid"
+            >
+              Actualizar
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="modal-backdrop fade show"
+    *ngIf="showAgregarModal || showEditarModal"
+  ></div>
+
+  <!-- Tabla de Articulo -->
+  <table class="table table-striped table-hover">
+    <thead class="table-dark">
+      <tr class="text-center">
+        <th>Codigo</th>
+        <th>Descripcion</th>
+        <th>Precio</th>
+        <th>Sucursal</th>
+        <th>Stock</th>
+        <th>Imagen</th>
+        <th></th>
+        <th></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of articulos">
+        <td>{{ a.codigo }}</td>
+        <td>{{ a.descripcion }}</td>
+        <td>{{ a.precio | currency:'MXN':'symbol':'1.2-2' }}</td>
+        <td class="bold">{{ a.sucursal }}</td>
+        <td>{{ a.stock }}</td>
+        <td>
+            <div class="container">
+                <img src="{{a.imagenUrl}}" alt="" width="100" height="100">
+            </div>
+        </td>
+
+        <td>
+          <button class="btn btn-warning btn-sm me-1" (click)="AbrirEditarModal(a)">
+            Editar
+          </button>
+        </td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="DeleteArticulo(a.articuloId)">
+            Eliminar
+          </button>
+        </td>
+        <td>
+           <button class="btn btn-primary btn-sm" (click)="AddAlCarrito(a.articuloId)">
+            Agregar a Carrito
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

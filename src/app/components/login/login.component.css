@@ -1,0 +1,9 @@
+.login-container{
+    border: 0.5px double black;
+    padding: 1em;
+    border-radius: 2em;
+
+    box-shadow: 10px 10px 34px -12px rgba(0,0,0,0.75);
+    -webkit-box-shadow: 10px 10px 34px -12px rgba(0,0,0,0.75);
+    -moz-box-shadow: 10px 10px 34px -12px rgba(0,0,0,0.75);
+}

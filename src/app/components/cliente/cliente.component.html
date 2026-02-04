@@ -1,0 +1,26 @@
+<app-loading *ngIf="loading"></app-loading>
+
+<div class="container mt-5">
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <div *ngIf="cliente" class="card shadow">
+    <div class="card-header bg-primary text-white">
+      Perfil del Cliente
+    </div>
+
+    <div class="card-body">
+      <p><strong>Nombre:</strong> {{ cliente.nombre }}</p>
+      <p><strong>Apellidos:</strong> {{ cliente.apellidos }}</p>
+      <p><strong>Dirección:</strong> {{ cliente.direccion }}</p>
+      <p><strong>Email:</strong> {{ cliente.email }}</p>
+    </div>
+  </div>
+
+</div>

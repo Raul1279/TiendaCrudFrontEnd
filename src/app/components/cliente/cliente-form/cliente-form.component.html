@@ -1,0 +1,35 @@
+<form [formGroup]="clienteForm" (ngSubmit)="Submit()">
+
+  <input formControlName="nombre" placeholder="Nombre" class="form-control mb-2" />
+  <div class="text-danger" *ngIf="clienteForm.get('nombre')?.touched && clienteForm.get('nombre')?.invalid">
+    <small>El nombre es obligatorio.</small>
+  </div>
+
+  <input formControlName="apellidos" placeholder="Apellidos" class="form-control mb-2" />
+  <div class="text-danger" *ngIf="clienteForm.get('apellidos')?.touched && clienteForm.get('apellidos')?.invalid">
+    <small>Los apellidos son obligatorios.</small>
+  </div>
+
+  <input formControlName="direccion" placeholder="Dirección" class="form-control mb-2" />
+  <div class="text-danger" *ngIf="clienteForm.get('direccion')?.touched && clienteForm.get('direccion')?.invalid">
+    <small *ngIf="clienteForm.get('direccion')?.errors?.['required']">La dirección es obligatoria.</small>
+    <small *ngIf="clienteForm.get('direccion')?.errors?.['minlength']">
+      Mínimo 10 caracteres.
+    </small>
+  </div>
+
+  <input formControlName="email" placeholder="Correo electrónico" class="form-control mb-2" />
+  <div class="text-danger" *ngIf="clienteForm.get('email')?.touched && clienteForm.get('email')?.invalid">
+    <small>Email inválido.</small>
+  </div>
+
+  <input type="password" formControlName="passwordHash" placeholder="Contraseña" class="form-control mb-2" />
+  <div class="text-danger" *ngIf="clienteForm.get('passwordHash')?.touched && clienteForm.get('passwordHash')?.invalid">
+    <small>Mínimo 5 caracteres.</small>
+  </div>
+
+  <button class="btn btn-primary w-100" type="submit" [disabled]="clienteForm.invalid">
+    Crear cuenta
+  </button>
+
+</form>

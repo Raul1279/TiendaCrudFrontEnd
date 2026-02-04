@@ -1,0 +1,22 @@
+.white-text{
+    color: white;
+}
+label{
+    font-weight: bolder;
+}
+.text-center{
+    text-align: center;
+}
+.bold{
+    font-weight: bolder;
+}
+.background-screen{
+    background: #ffffff;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 1) 1%, rgba(195, 197, 199, 1) 100%);
+}
+
+.table{
+ box-shadow: -1px 5px 43px 2px rgba(0,0,0,0.75);
+-webkit-box-shadow: -1px 5px 43px 2px rgba(0,0,0,0.75);
+-moz-box-shadow: -1px 5px 43px 2px rgba(0,0,0,0.75);
+}
